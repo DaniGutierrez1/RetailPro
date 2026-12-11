@@ -1,3 +1,5 @@
+CREATE DATABASE Ventas_Tech_DB;
+
 USE Ventas_Tech_DB;
 
 -- ( SECCION 1:DROP ) --
@@ -20,7 +22,7 @@ id_cliente INT PRIMARY KEY,
 nombre VARCHAR(100) NOT NULL,
 email VARCHAR(100) UNIQUE,
 ciudad VARCHAR(50),
-fecha_registro DATE NOT NULL,
+fecha_registro DATE NOT NULL
 );
 
 CREATE TABLE productos(
@@ -29,7 +31,7 @@ nombre_producto VARCHAR(100) NOT NULL,
 id_categoria INT FOREIGN KEY REFERENCES categorias(id_categoria),
 precio DECIMAL(10,2) NOT NULL,
 stock INT DEFAULT 0,
-activo BIT DEFAULT 1,
+activo BIT DEFAULT 1
 );
 
 CREATE TABLE ventas(
