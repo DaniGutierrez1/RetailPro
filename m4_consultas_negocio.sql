@@ -2,12 +2,15 @@ USE Ventas_Tech_DB;
 
 -- ( CONSULTA 1 ) --
 
-SELECT	
+SELECT
+	MONTH(fecha_venta) AS mes,
 	COUNT(DISTINCT id_venta) AS cantidad_de_pedidos,
 	SUM(cantidad * precio_unitario) AS total_facturado,
-	CAST(SUM(cantidad*precio_unitario)*1.0/COUNT(DISTINCT id_venta) AS DECIMAL(10,2)) AS ticket_promedio
+	CAST(SUM(cantidad*precio_unitario)*1.0/COUNT(DISTINCT id_venta) AS DECIMAL(10,2)) AS ticket_promedio,
+    SUM(cantidad) AS total_unidades_vendidas
 FROM ventas
-
+GROUP BY MONTH(fecha_venta)
+ORDER BY mes
 
 -- ( CONSULTA 2 ) --
 
@@ -18,13 +21,6 @@ SELECT TOP 5
 FROM ventas
 GROUP BY id_producto
 ORDER BY SUM(cantidad*precio_unitario) DESC
-
-SELECT 
-    MONTH(fecha_venta) AS mes,
-    SUM(cantidad) AS total_unidades_vendidas
-FROM ventas
-GROUP BY MONTH(fecha_venta)
-ORDER BY mes
 
 
 -- ( CONSULTA 3 ) --
