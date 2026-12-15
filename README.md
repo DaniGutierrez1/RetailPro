@@ -25,7 +25,7 @@ Proyecto integral de análisis de datos para la empresa de retail tecnológico *
 
 1. Clonar el repositorio:
    ```bash
-   git clone https://github.com/tu-usuario/retailpro-data-analytics.git
+   git clone https://github.com/DaniGutierrez1/RetailPro
   
 2. Abrir el cliente de base de datos (por ejemplo, SQL Server Management Studio o DBeaver).
 
